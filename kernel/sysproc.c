@@ -6,6 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "date.h"
 
 uint64
 sys_exit(void)
@@ -109,4 +110,59 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+//returns the current date
+static int
+is_leap(int year)
+{
+  return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+uint64
+sys_getdate(void)
+{
+  uint64 addr;
+  struct rtcdate d;
+
+  argaddr(0, &addr);
+
+  // Read Goldfish RTC: MUST read low 32 bits before high 32 bits
+  volatile uint32 *rtc = (volatile uint32 *)RTC;
+  uint32 low = rtc[0];
+  uint32 high = rtc[1];
+  uint64 ns = ((uint64)high << 32) | low;
+  uint64 days = (ns / 1000000000ULL) / 86400ULL;
+
+  // Convert days since 1970-01-01 to year/month/day (UTC)
+  int year = 1970;
+  while(1) {
+    int diy = is_leap(year) ? 366 : 365;
+    if(days >= diy) {
+      days -= diy;
+      year++;
+    } else {
+      break;
+    }
+  }
+
+  int dim[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+  if(is_leap(year))
+    dim[1] = 29;
+
+  int month = 0;
+  while(days >= dim[month]) {
+    days -= dim[month];
+    month++;
+  }
+
+  d.year = year;
+  d.month = month + 1;
+  d.day = days + 1;
+
+  struct proc *p = myproc();
+  if(copyout(p->pagetable, p->sz, addr, (char *)&d, sizeof(d)) < 0)
+    return -1;
+
+  return 0;
 }
