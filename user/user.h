@@ -2,6 +2,7 @@
 
 struct stat;
 struct rtcdate;
+struct sysinfo;
 
 // system calls
 int fork(void);
@@ -54,3 +55,4 @@ int getdate(struct rtcdate *d);
 int cps(void);
 int interpose(int);
 int shutdown(void);
+int sysinfo(struct sysinfo*);

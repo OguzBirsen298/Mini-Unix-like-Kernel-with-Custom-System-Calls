@@ -4,7 +4,7 @@
 int
 main(void)
 {
-  printf("Shutting down xv6...\n");
+  printf("Shutting down qemu...\n");
   shutdown();
   exit(0);
 }

@@ -47,3 +47,4 @@ entry("getdate");
 entry("cps");
 entry("interpose");
 entry("shutdown");
+entry("sysinfo");
