@@ -166,3 +166,16 @@ sys_getdate(void)
 
   return 0;
 }
+uint64
+sys_cps(void)
+{
+  return cps();
+}
+uint64
+sys_interpose(void)
+{
+  int mask;
+  argint(0, &mask);
+  myproc()->interpose_mask |= mask;
+  return 0;
+}

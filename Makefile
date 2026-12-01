@@ -153,6 +153,8 @@ UPROGS=\
 	$U/_rr\
 	$U/_pingpong\
 	$U/_datetest\
+	$U/_ps\
+	$U/_sandbox\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

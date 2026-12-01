@@ -124,6 +124,7 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+  p->interpose_mask = 0; // Initialize interpose_mask to 0
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -167,6 +168,7 @@ freeproc(struct proc *p)
   p->chan = 0;
   p->killed = 0;
   p->xstate = 0;
+  p->interpose_mask = 0; // Reset interpose_mask when freeing the process
   p->state = UNUSED;
 }
 
@@ -288,7 +290,7 @@ kfork(void)
   np->cwd = idup(p->cwd);
 
   safestrcpy(np->name, p->name, sizeof(p->name));
-
+  np->interpose_mask = p->interpose_mask;
   pid = np->pid;
 
   release(&np->lock);
@@ -700,4 +702,23 @@ procdump(void)
     printk("%d %s %s", p->pid, state, p->name);
     printk("\n");
   }
+}
+int
+cps(void)
+{
+  struct proc *p;
+
+  printk("Name\tPID\tState\n");
+  for(p = proc; p < &proc[NPROC]; p++) {
+    acquire(&p->lock);
+    if(p->state == SLEEPING)
+      printk("%s\t%d\tSLEEPING\n", p->name, p->pid);
+    else if(p->state == RUNNING)
+      printk("%s\t%d\tRUNNING\n", p->name, p->pid);
+    else if(p->state == RUNNABLE)
+      printk("%s\t%d\tRUNNABLE\n", p->name, p->pid);
+    release(&p->lock);
+  }
+
+  return 0;
 }

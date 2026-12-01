@@ -23,3 +23,8 @@
 #define SYS_sync   22
 //Newly added system calls
 #define SYS_getdate 23
+//Returns the current process states in the system
+#define SYS_cps 24
+//Interpose system call to block specific system calls for the current process
+#define SYS_interpose 25
+
