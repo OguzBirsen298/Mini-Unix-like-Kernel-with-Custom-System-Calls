@@ -39,6 +39,7 @@
 #define SYS_sigreturn 29
 //Gets the current working directory of the calling process
 #define SYS_getcwd 30
+#define SYS_lseek 31
 
 
 

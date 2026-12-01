@@ -111,6 +111,7 @@ extern uint64 sys_sysinfo(void);
 extern uint64 sys_sigalarm(void);
 extern uint64 sys_sigreturn(void);
 extern uint64 sys_getcwd(void);
+extern uint64 sys_lseek(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -146,6 +147,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_sigalarm] = sys_sigalarm,
   [SYS_sigreturn] = sys_sigreturn,
   [SYS_getcwd] = sys_getcwd,
+  [SYS_lseek] = sys_lseek,
   // clang-format on
 };
 

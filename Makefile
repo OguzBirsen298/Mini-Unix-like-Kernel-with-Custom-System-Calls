@@ -152,6 +152,8 @@ UPROGS=\
 	$U/_sync\
 	$U/_rr\
 	$U/_pingpong\
+# Newly added user programs
+UPROGS += \
 	$U/_datetest\
 	$U/_ps\
 	$U/_sandbox\
@@ -159,6 +161,7 @@ UPROGS=\
 	$U/_sysinfotest\
 	$U/_alarmtest\
 	$U/_pwd\
+	$U/_lseektest
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

@@ -623,3 +623,40 @@ sys_getcwd(void)
 
   return 0;
 }
+// Moves the read/write cursor of an open file descriptor to let programs jump to any position in file instead of sequentially reading/writing the file.
+uint64
+sys_lseek(void)
+{
+  struct file *f;
+  int offset, whence;
+
+  if(argfd(0, 0, &f) < 0)
+    return -1;
+  argint(1, &offset);
+  argint(2, &whence);
+
+  if(f->type != FD_INODE)
+    return -1;
+
+  ilock(f->ip);
+  int new_off;
+  if(whence == SEEK_SET) {
+    new_off = offset;
+  } else if(whence == SEEK_CUR) {
+    new_off = (int)f->off + offset;
+  } else if(whence == SEEK_END) {
+    new_off = (int)f->ip->size + offset;
+  } else {
+    iunlock(f->ip);
+    return -1;
+  }
+
+  if(new_off < 0) {
+    iunlock(f->ip);
+    return -1;
+  }
+
+  f->off = new_off;
+  iunlock(f->ip);
+  return new_off;
+}

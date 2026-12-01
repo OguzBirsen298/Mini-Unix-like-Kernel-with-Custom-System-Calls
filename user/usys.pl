@@ -51,3 +51,4 @@ entry("sysinfo");
 entry("sigalarm");
 entry("sigreturn");
 entry("getcwd");
+entry("lseek");
