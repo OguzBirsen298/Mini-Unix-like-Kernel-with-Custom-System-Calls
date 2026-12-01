@@ -225,3 +225,9 @@ sys_sigreturn(void)
   p->alarm_active = 0;
   return p->trapframe->a0;
 }
+uint64
+sys_reboot(void)
+{
+  *(volatile uint32 *)0x100000 = 0x7777;
+  return 0;
+}

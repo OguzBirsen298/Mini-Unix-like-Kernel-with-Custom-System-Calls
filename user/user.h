@@ -60,3 +60,4 @@ int sigalarm(int ticks, void (*handler)());
 int sigreturn(void);
 int getcwd(char*, int);
 int lseek(int, int, int);
+int reboot(void);

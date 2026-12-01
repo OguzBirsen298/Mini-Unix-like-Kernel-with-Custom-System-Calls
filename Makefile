@@ -161,7 +161,8 @@ UPROGS += \
 	$U/_sysinfotest\
 	$U/_alarmtest\
 	$U/_pwd\
-	$U/_lseektest
+	$U/_lseektest\
+	$U/_reboot\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

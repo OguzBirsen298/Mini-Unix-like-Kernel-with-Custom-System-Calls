@@ -39,7 +39,10 @@
 #define SYS_sigreturn 29
 //Gets the current working directory of the calling process
 #define SYS_getcwd 30
+//Lseek system call to change the file offset of the open file descriptor
 #define SYS_lseek 31
+//Reboot system call to reboot the system
+#define SYS_reboot 32
 
 
 
