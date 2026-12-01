@@ -21,12 +21,17 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_sync   22
+
 //Newly added system calls
 #define SYS_getdate 23
 //Returns the current process states in the system
 #define SYS_cps 24
 //Interpose system call to block specific system calls for the current process
 #define SYS_interpose 25
+//Shutdown system call to shutdown the system
 #define SYS_shutdown 26
+//"Returns the current system information (free memory and number of processes)"
 #define SYS_sysinfo 27
+
+
 

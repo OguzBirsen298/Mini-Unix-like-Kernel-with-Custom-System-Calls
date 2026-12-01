@@ -175,8 +175,8 @@ sys_cps(void)
 uint64
 sys_interpose(void)
 {
-  int mask;
-  argint(0, &mask);
+  uint64 mask;
+  argaddr(0, &mask);
   myproc()->interpose_mask |= mask;
   return 0;
 }

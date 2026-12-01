@@ -103,5 +103,5 @@ struct proc {
   char name[16];               // Process name (debugging)
 
                  
-  int interpose_mask;          // Bitmask of blocked syscalls
+  uint64 interpose_mask;          // Bitmask of blocked syscalls
 };

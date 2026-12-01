@@ -151,7 +151,7 @@ syscall(void)
 
   num = p->trapframe->a7;
   if (num > 0 && num < NELEM(syscalls) && syscalls[num]) {
-    if ((p->interpose_mask & (1 << num)) != 0) {
+    if ((p->interpose_mask & (1ULL << num)) != 0) {
       // If the system call is blocked by interpose, return -1
       p->trapframe->a0 = -1;
       return;

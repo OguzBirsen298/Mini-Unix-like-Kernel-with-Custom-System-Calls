@@ -50,9 +50,9 @@ void printf(const char *, ...) __attribute__((format(printf, 1, 2)));
 void *malloc(uint);
 void free(void *);
 
-// newly added system calls
+// newly added system call prototypes
 int getdate(struct rtcdate *d);
 int cps(void);
-int interpose(int);
+int interpose(uint64);
 int shutdown(void);
 int sysinfo(struct sysinfo*);

@@ -10,7 +10,7 @@ main(int argc, char *argv[])
   }
 
   int sysnum = atoi(argv[1]);
-  interpose(1 << sysnum);
+  interpose(1ULL << sysnum);
 
   exec(argv[2], &argv[2]);
   fprintf(2, "sandbox: exec %s failed\n", argv[2]);
