@@ -104,4 +104,11 @@ struct proc {
 
                  
   uint64 interpose_mask;          // Bitmask of blocked syscalls
+
+  int alarm_interval;          // Ticks between alarms (0 = disabled)
+  uint64 alarm_handler;        // User-space handler address
+  int alarm_ticks;             // Ticks elapsed since last alarm
+  int alarm_active;            // 1 if currently inside alarm handler
+  struct trapframe *alarm_tf;  // Saved trapframe for sigreturn
+
 };

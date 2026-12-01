@@ -48,3 +48,5 @@ entry("cps");
 entry("interpose");
 entry("shutdown");
 entry("sysinfo");
+entry("sigalarm");
+entry("sigreturn");

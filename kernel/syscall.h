@@ -32,6 +32,10 @@
 #define SYS_shutdown 26
 //"Returns the current system information (free memory and number of processes)"
 #define SYS_sysinfo 27
+//Signal alarm system call to set an alarm for the current process
+#define SYS_sigalarm 28
+//Returns from the signal handler and restores the previous state of the process
+#define SYS_sigreturn 29
 
 
 

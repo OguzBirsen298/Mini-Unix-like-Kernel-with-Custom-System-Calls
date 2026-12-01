@@ -56,3 +56,5 @@ int cps(void);
 int interpose(uint64);
 int shutdown(void);
 int sysinfo(struct sysinfo*);
+int sigalarm(int ticks, void (*handler)());
+int sigreturn(void);
