@@ -528,3 +528,98 @@ sys_pipe(void)
   }
   return 0;
 }
+//Newly added system call to get the current working directory of the calling process
+//Returns the current working directory of the calling process as a string
+uint64
+sys_getcwd(void)
+{
+  uint64 ubuf;
+  int size;
+  struct proc *p = myproc();
+
+  argaddr(0, &ubuf);
+  argint(1, &size);
+
+  if(size <= 0)
+    return -1;
+
+  char path[MAXPATH];
+  int pos = MAXPATH - 1;
+  path[pos] = '\0';
+
+  begin_op();
+  struct inode *ip = idup(p->cwd);
+
+  if(ip->inum == ROOTINO) {
+    iput(ip);
+    end_op();
+    if(size < 2)
+      return -1;
+    if(copyout(p->pagetable, p->sz, ubuf, "/", 2) < 0)
+      return -1;
+    return 0;
+  }
+
+  while(ip->inum != ROOTINO) {
+    ilock(ip);
+    uint child_inum = ip->inum;
+    struct inode *parent = dirlookup(ip, "..", 0);
+    iunlockput(ip);
+
+    if(parent == 0) {
+      end_op();
+      return -1;
+    }
+
+    ilock(parent);
+    struct dirent de;
+    int found = 0;
+    for(uint off = 0; off < parent->size; off += sizeof(de)) {
+      if(readi(parent, 0, (uint64)&de, off, sizeof(de)) != sizeof(de)) {
+        iunlockput(parent);
+        end_op();
+        return -1;
+      }
+      if(de.inum == child_inum) {
+        found = 1;
+        break;
+      }
+    }
+    iunlock(parent);
+
+    if(!found) {
+      iput(parent);
+      end_op();
+      return -1;
+    }
+
+    int namelen = 0;
+    while(namelen < DIRSIZ && de.name[namelen] != '\0')
+      namelen++;
+
+    if(pos - (namelen + 1) < 0) {
+      iput(parent);
+      end_op();
+      return -1;
+    }
+
+    pos -= namelen;
+    memmove(&path[pos], de.name, namelen);
+    pos--;
+    path[pos] = '/';
+
+    ip = parent;
+  }
+
+  iput(ip);
+  end_op();
+
+  int total_len = MAXPATH - pos;
+  if(total_len > size)
+    return -1;
+
+  if(copyout(p->pagetable, p->sz, ubuf, &path[pos], total_len) < 0)
+    return -1;
+
+  return 0;
+}

@@ -23,6 +23,7 @@
 #define SYS_sync   22
 
 //Newly added system calls
+
 #define SYS_getdate 23
 //Returns the current process states in the system
 #define SYS_cps 24
@@ -36,6 +37,8 @@
 #define SYS_sigalarm 28
 //Returns from the signal handler and restores the previous state of the process
 #define SYS_sigreturn 29
+//Gets the current working directory of the calling process
+#define SYS_getcwd 30
 
 
 
