@@ -155,6 +155,7 @@ UPROGS=\
 	$U/_datetest\
 	$U/_ps\
 	$U/_sandbox\
+	$U/_shutdown\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

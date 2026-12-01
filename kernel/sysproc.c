@@ -179,3 +179,8 @@ sys_interpose(void)
   myproc()->interpose_mask |= mask;
   return 0;
 }
+uint64
+sys_shutdown(void){
+  *(volatile uint32 *)VIRT_TEST = 0x5555;
+  return 0;
+}

@@ -22,6 +22,7 @@
 #define UART0_IRQ 10
 // QEMU Goldfish RTC
 #define RTC 0x101000L
+#define VIRT_TEST 0X100000
 // virtio mmio interface
 #define VIRTIO0     0x10001000
 #define VIRTIO0_IRQ 1

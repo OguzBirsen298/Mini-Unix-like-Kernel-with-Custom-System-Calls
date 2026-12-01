@@ -106,6 +106,7 @@ extern uint64 sys_sync(void);
 extern uint64 sys_getdate(void);
 extern uint64 sys_cps(void);
 extern uint64 sys_interpose(void);
+extern uint64 sys_shutdown(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -136,6 +137,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_getdate] = sys_getdate,
   [SYS_cps]     = sys_cps,
   [SYS_interpose] = sys_interpose,
+  [SYS_shutdown] = sys_shutdown,
   // clang-format on
 };
 

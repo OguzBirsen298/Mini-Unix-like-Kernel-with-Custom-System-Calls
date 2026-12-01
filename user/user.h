@@ -26,9 +26,6 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
-int getdate(struct rtcdate *d);
-int cps(void);
-int interpose(int);
 // ulib.c
 int stat(const char *, struct stat *);
 char *strcpy(char *, const char *);
@@ -51,3 +48,9 @@ void printf(const char *, ...) __attribute__((format(printf, 1, 2)));
 // umalloc.c
 void *malloc(uint);
 void free(void *);
+
+// newly added system calls
+int getdate(struct rtcdate *d);
+int cps(void);
+int interpose(int);
+int shutdown(void);

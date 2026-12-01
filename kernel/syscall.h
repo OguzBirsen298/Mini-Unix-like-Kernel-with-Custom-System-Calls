@@ -27,4 +27,5 @@
 #define SYS_cps 24
 //Interpose system call to block specific system calls for the current process
 #define SYS_interpose 25
+#define SYS_shutdown 26
 

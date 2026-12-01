@@ -46,3 +46,4 @@ entry("sync");
 entry("getdate");
 entry("cps");
 entry("interpose");
+entry("shutdown");
