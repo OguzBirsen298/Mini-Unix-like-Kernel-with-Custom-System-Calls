@@ -120,6 +120,7 @@ extern uint64 sys_getmemsize(void);
 extern uint64 sys_countfds(void);
 extern uint64 sys_getchildren(void);
 extern uint64 sys_yield(void);
+extern uint64 sys_getcpuid(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -164,6 +165,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_countfds] = sys_countfds,
   [SYS_getchildren] = sys_getchildren,
   [SYS_yield] = sys_yield,
+  [SYS_getcpuid] = sys_getcpuid,
   // clang-format on
 };
 

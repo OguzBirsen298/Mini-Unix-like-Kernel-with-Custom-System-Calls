@@ -60,3 +60,4 @@ entry("getmemsize");
 entry("countfds");
 entry("getchildren");
 entry("yield");
+entry("getcpuid");

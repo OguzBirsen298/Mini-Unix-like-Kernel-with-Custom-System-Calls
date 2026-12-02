@@ -331,3 +331,13 @@ sys_yield(void)
   yield();
   return 0;
 }
+
+// Returns the id of the CPU (hart) the calling process is running on
+uint64
+sys_getcpuid(void)
+{
+  push_off();
+  int id = cpuid();
+  pop_off();
+  return id;
+}

@@ -57,6 +57,8 @@
 #define SYS_getchildren 38
 //Gives up the CPU voluntarily so another process can run
 #define SYS_yield 39
+//Returns the ID of the CPU the calling process is running on
+#define SYS_getcpuid 40
 
 
 
