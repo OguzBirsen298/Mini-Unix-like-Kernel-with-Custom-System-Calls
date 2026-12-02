@@ -111,4 +111,9 @@ struct proc {
   int alarm_active;            // 1 if currently inside alarm handler
   struct trapframe *alarm_tf;  // Saved trapframe for sigreturn
 
+  // Priority scheduler (p->lock must be held)
+  int priority;                // 0 (highest) .. MAXPRIO (lowest)
+  int wait_ticks;              // Ticks spent RUNNABLE since it last ran (aging)
+  int run_ticks;               // Total ticks spent RUNNING
+
 };

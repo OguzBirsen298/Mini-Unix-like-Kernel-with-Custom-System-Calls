@@ -125,6 +125,9 @@ found:
   p->pid = allocpid();
   p->state = USED;
   p->interpose_mask = 0; // Initialize interpose_mask to 0
+  p->priority = DEFPRIO;
+  p->wait_ticks = 0;
+  p->run_ticks = 0;
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -309,6 +312,7 @@ kfork(void)
 
   safestrcpy(np->name, p->name, sizeof(p->name));
   np->interpose_mask = p->interpose_mask;
+  np->priority = p->priority;
   pid = np->pid;
 
   release(&np->lock);
@@ -438,6 +442,33 @@ kwait(uint64 addr)
   }
 }
 
+// Effective priority used by the scheduler: the longer a process
+// waits as RUNNABLE, the better its priority gets (aging), so
+// low-priority processes cannot starve. Caller must hold p->lock.
+static int
+effective_priority(struct proc *p)
+{
+  int prio = p->priority - p->wait_ticks / AGINGTICKS;
+  return prio < 0 ? 0 : prio;
+}
+
+// Called on every timer tick (by CPU 0) to update the
+// scheduling statistics of all processes.
+void
+schedtick(void)
+{
+  struct proc *p;
+
+  for (p = proc; p < &proc[NPROC]; p++) {
+    acquire(&p->lock);
+    if (p->state == RUNNABLE)
+      p->wait_ticks++;
+    else if (p->state == RUNNING)
+      p->run_ticks++;
+    release(&p->lock);
+  }
+}
+
 // Per-CPU process scheduler.
 // Each CPU calls scheduler() after setting itself up.
 // Scheduler never returns.  It loops, doing:
@@ -450,6 +481,7 @@ scheduler(void)
 {
   struct proc *p;
   struct cpu *c = mycpu();
+  int last = NPROC - 1;
 
   c->proc = 0;
   for (;;) {
@@ -461,31 +493,52 @@ scheduler(void)
     intr_on();
     intr_off();
 
-    int found = 0;
-    for (p = proc; p < &proc[NPROC]; p++) {
+    // Priority scheduling: pick the RUNNABLE process with the best
+    // (lowest) effective priority. The search starts after the last
+    // chosen slot, so processes with equal priority take turns
+    // (round-robin inside a priority level).
+    struct proc *best = 0;
+    int bestprio = MAXPRIO + 1;
+    for (int i = 1; i <= NPROC; i++) {
+      p = &proc[(last + i) % NPROC];
       acquire(&p->lock);
       if (p->state == RUNNABLE) {
-        // Switch to chosen process.  It is the process's job
-        // to release its lock and then reacquire it
-        // before jumping back to us.
-        p->state = RUNNING;
-        c->proc = p;
-        swtch(&c->context, &p->context);
-
-        // Don't re-enable interrupts on release.
-        mycpu()->intena = 0;
-
-        // Process is done running for now.
-        // It should have changed its p->state before coming back.
-        c->proc = 0;
-        found = 1;
+        int prio = effective_priority(p);
+        if (prio < bestprio) {
+          best = p;
+          bestprio = prio;
+        }
       }
       release(&p->lock);
     }
-    if (found == 0) {
+
+    if (best == 0) {
       // nothing to run; stop running on this core until an interrupt.
       asm volatile("wfi");
+      continue;
     }
+
+    p = best;
+    acquire(&p->lock);
+    // Another CPU may have taken it while we were not holding the lock.
+    if (p->state == RUNNABLE) {
+      last = p - proc;
+      p->wait_ticks = 0;
+      // Switch to chosen process.  It is the process's job
+      // to release its lock and then reacquire it
+      // before jumping back to us.
+      p->state = RUNNING;
+      c->proc = p;
+      swtch(&c->context, &p->context);
+
+      // Don't re-enable interrupts on release.
+      mycpu()->intena = 0;
+
+      // Process is done running for now.
+      // It should have changed its p->state before coming back.
+      c->proc = 0;
+    }
+    release(&p->lock);
   }
 }
 
@@ -726,15 +779,15 @@ cps(void)
 {
   struct proc *p;
 
-  printk("Name\tPID\tState\n");
+  printk("Name\tPID\tState\t\tPrio\tTicks\n");
   for(p = proc; p < &proc[NPROC]; p++) {
     acquire(&p->lock);
     if(p->state == SLEEPING)
-      printk("%s\t%d\tSLEEPING\n", p->name, p->pid);
+      printk("%s\t%d\tSLEEPING\t%d\t%d\n", p->name, p->pid, p->priority, p->run_ticks);
     else if(p->state == RUNNING)
-      printk("%s\t%d\tRUNNING\n", p->name, p->pid);
+      printk("%s\t%d\tRUNNING\t\t%d\t%d\n", p->name, p->pid, p->priority, p->run_ticks);
     else if(p->state == RUNNABLE)
-      printk("%s\t%d\tRUNNABLE\n", p->name, p->pid);
+      printk("%s\t%d\tRUNNABLE\t%d\t%d\n", p->name, p->pid, p->priority, p->run_ticks);
     release(&p->lock);
   }
 
