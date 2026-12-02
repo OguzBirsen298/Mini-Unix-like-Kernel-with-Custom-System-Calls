@@ -173,6 +173,7 @@ UPROGS += \
 	$U/_cpuid\
 	$U/_dup2test\
 	$U/_random\
+	$U/_nice\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

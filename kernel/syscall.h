@@ -63,6 +63,8 @@
 #define SYS_dup2 41
 //Returns a pseudo-random non-negative number
 #define SYS_getrandom 42
+//Sets the scheduling priority of a process and returns the old one
+#define SYS_setpriority 43
 
 
 

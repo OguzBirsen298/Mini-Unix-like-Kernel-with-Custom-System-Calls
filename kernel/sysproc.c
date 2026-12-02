@@ -362,3 +362,33 @@ sys_getrandom(void)
   release(&rand_lock);
   return x & 0x7fffffff;
 }
+
+// Sets the scheduling priority (0 = highest, MAXPRIO = lowest) of the
+// process with the given pid (0 = calling process).
+// Returns the old priority, or -1 on error.
+uint64
+sys_setpriority(void)
+{
+  int pid, prio;
+  struct proc *pp;
+
+  argint(0, &pid);
+  argint(1, &prio);
+  if(prio < 0 || prio > MAXPRIO)
+    return -1;
+  if(pid == 0)
+    pid = myproc()->pid;
+
+  for(pp = proc; pp < &proc[NPROC]; pp++) {
+    acquire(&pp->lock);
+    if(pp->pid == pid && pp->state != UNUSED) {
+      int old = pp->priority;
+      pp->priority = prio;
+      pp->wait_ticks = 0;
+      release(&pp->lock);
+      return old;
+    }
+    release(&pp->lock);
+  }
+  return -1;
+}
