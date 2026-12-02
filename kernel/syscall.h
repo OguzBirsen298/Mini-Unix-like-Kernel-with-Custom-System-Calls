@@ -51,6 +51,8 @@
 #define SYS_setprocname 35
 //Returns the memory size of the calling process in bytes
 #define SYS_getmemsize 36
+//Returns the number of open file descriptors of the calling process
+#define SYS_countfds 37
 
 
 

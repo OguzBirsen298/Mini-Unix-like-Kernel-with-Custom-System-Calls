@@ -291,3 +291,16 @@ sys_getmemsize(void)
 {
   return myproc()->sz;
 }
+
+// Returns the number of open file descriptors of the calling process
+uint64
+sys_countfds(void)
+{
+  struct proc *p = myproc();
+  int count = 0;
+
+  for(int fd = 0; fd < NOFILE; fd++)
+    if(p->ofile[fd])
+      count++;
+  return count;
+}

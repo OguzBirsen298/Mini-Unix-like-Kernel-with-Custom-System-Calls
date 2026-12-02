@@ -167,6 +167,7 @@ UPROGS += \
 	$U/_pname\
 	$U/_setname\
 	$U/_memsize\
+	$U/_fdcount\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

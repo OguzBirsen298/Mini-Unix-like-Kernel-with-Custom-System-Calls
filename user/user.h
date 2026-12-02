@@ -65,3 +65,4 @@ int getppid(void);
 int getprocname(char*, int);
 int setprocname(const char*);
 uint64 getmemsize(void);
+int countfds(void);

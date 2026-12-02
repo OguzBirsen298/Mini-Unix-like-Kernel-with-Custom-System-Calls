@@ -57,3 +57,4 @@ entry("getppid");
 entry("getprocname");
 entry("setprocname");
 entry("getmemsize");
+entry("countfds");
