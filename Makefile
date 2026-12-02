@@ -165,6 +165,7 @@ UPROGS += \
 	$U/_reboot\
 	$U/_ppidtest\
 	$U/_pname\
+	$U/_setname\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

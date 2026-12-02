@@ -47,6 +47,8 @@
 #define SYS_getppid 33
 //Copies the name of the calling process into a user buffer
 #define SYS_getprocname 34
+//Changes the name of the calling process
+#define SYS_setprocname 35
 
 
 

@@ -266,3 +266,21 @@ sys_getprocname(void)
     return -1;
   return 0;
 }
+
+// Changes the name of the calling process (max 15 characters)
+uint64
+sys_setprocname(void)
+{
+  struct proc *p = myproc();
+  char name[sizeof(p->name)];
+
+  if(argstr(0, name, sizeof(name)) < 0)
+    return -1;
+  if(name[0] == 0)
+    return -1;
+
+  acquire(&p->lock);
+  safestrcpy(p->name, name, sizeof(p->name));
+  release(&p->lock);
+  return 0;
+}

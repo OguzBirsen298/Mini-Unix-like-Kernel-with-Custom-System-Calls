@@ -55,3 +55,4 @@ entry("lseek");
 entry("reboot");
 entry("getppid");
 entry("getprocname");
+entry("setprocname");
