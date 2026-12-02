@@ -247,3 +247,22 @@ sys_getppid(void)
   release(&wait_lock);
   return ppid;
 }
+
+// Copies the name of the calling process into a user buffer
+uint64
+sys_getprocname(void)
+{
+  struct proc *p = myproc();
+  uint64 buf;
+  int n;
+
+  argaddr(0, &buf);
+  argint(1, &n);
+
+  int len = strlen(p->name) + 1;
+  if(n < len)
+    return -1;
+  if(copyout(p->pagetable, p->sz, buf, p->name, len) < 0)
+    return -1;
+  return 0;
+}

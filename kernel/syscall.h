@@ -45,6 +45,8 @@
 #define SYS_reboot 32
 //Returns the process ID of the parent of the calling process
 #define SYS_getppid 33
+//Copies the name of the calling process into a user buffer
+#define SYS_getprocname 34
 
 
 

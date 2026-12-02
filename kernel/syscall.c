@@ -114,6 +114,7 @@ extern uint64 sys_getcwd(void);
 extern uint64 sys_lseek(void);
 extern uint64 sys_reboot(void);
 extern uint64 sys_getppid(void);
+extern uint64 sys_getprocname(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -152,6 +153,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_lseek] = sys_lseek,
   [SYS_reboot] = sys_reboot,
   [SYS_getppid] = sys_getppid,
+  [SYS_getprocname] = sys_getprocname,
   // clang-format on
 };
 

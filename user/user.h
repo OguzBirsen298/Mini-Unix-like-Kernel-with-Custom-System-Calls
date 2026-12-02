@@ -62,3 +62,4 @@ int getcwd(char*, int);
 int lseek(int, int, int);
 int reboot(void);
 int getppid(void);
+int getprocname(char*, int);
