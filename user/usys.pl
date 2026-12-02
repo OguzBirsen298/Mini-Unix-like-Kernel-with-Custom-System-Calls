@@ -61,3 +61,4 @@ entry("countfds");
 entry("getchildren");
 entry("yield");
 entry("getcpuid");
+entry("dup2");

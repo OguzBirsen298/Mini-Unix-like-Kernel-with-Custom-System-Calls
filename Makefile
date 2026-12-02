@@ -171,6 +171,7 @@ UPROGS += \
 	$U/_childtest\
 	$U/_yieldtest\
 	$U/_cpuid\
+	$U/_dup2test\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

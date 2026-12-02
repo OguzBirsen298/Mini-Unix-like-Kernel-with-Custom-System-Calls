@@ -69,3 +69,4 @@ int countfds(void);
 int getchildren(void);
 int yield(void);
 int getcpuid(void);
+int dup2(int, int);

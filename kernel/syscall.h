@@ -59,6 +59,8 @@
 #define SYS_yield 39
 //Returns the ID of the CPU the calling process is running on
 #define SYS_getcpuid 40
+//Duplicates a file descriptor onto a specific descriptor number
+#define SYS_dup2 41
 
 
 
