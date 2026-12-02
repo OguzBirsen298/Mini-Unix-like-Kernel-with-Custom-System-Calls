@@ -284,3 +284,10 @@ sys_setprocname(void)
   release(&p->lock);
   return 0;
 }
+
+// Returns the size of the calling process's user memory in bytes
+uint64
+sys_getmemsize(void)
+{
+  return myproc()->sz;
+}

@@ -49,6 +49,8 @@
 #define SYS_getprocname 34
 //Changes the name of the calling process
 #define SYS_setprocname 35
+//Returns the memory size of the calling process in bytes
+#define SYS_getmemsize 36
 
 
 

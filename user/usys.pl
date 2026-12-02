@@ -56,3 +56,4 @@ entry("reboot");
 entry("getppid");
 entry("getprocname");
 entry("setprocname");
+entry("getmemsize");
