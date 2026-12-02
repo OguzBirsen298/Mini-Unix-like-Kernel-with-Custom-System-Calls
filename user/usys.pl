@@ -62,3 +62,4 @@ entry("getchildren");
 entry("yield");
 entry("getcpuid");
 entry("dup2");
+entry("getrandom");

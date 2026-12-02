@@ -61,6 +61,8 @@
 #define SYS_getcpuid 40
 //Duplicates a file descriptor onto a specific descriptor number
 #define SYS_dup2 41
+//Returns a pseudo-random non-negative number
+#define SYS_getrandom 42
 
 
 

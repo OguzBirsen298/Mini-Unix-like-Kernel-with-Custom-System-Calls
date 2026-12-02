@@ -122,6 +122,7 @@ extern uint64 sys_getchildren(void);
 extern uint64 sys_yield(void);
 extern uint64 sys_getcpuid(void);
 extern uint64 sys_dup2(void);
+extern uint64 sys_getrandom(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -168,6 +169,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_yield] = sys_yield,
   [SYS_getcpuid] = sys_getcpuid,
   [SYS_dup2] = sys_dup2,
+  [SYS_getrandom] = sys_getrandom,
   // clang-format on
 };
 

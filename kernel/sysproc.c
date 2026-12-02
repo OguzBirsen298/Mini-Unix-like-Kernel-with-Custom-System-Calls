@@ -341,3 +341,24 @@ sys_getcpuid(void)
   pop_off();
   return id;
 }
+
+static struct spinlock rand_lock = { 0, "rand", 0 };
+static uint64 rand_state;
+
+// Returns a pseudo-random non-negative number (xorshift64)
+uint64
+sys_getrandom(void)
+{
+  uint64 x;
+
+  acquire(&rand_lock);
+  if(rand_state == 0)
+    rand_state = r_time() | 1;
+  x = rand_state;
+  x ^= x << 13;
+  x ^= x >> 7;
+  x ^= x << 17;
+  rand_state = x;
+  release(&rand_lock);
+  return x & 0x7fffffff;
+}
