@@ -169,6 +169,7 @@ UPROGS += \
 	$U/_memsize\
 	$U/_fdcount\
 	$U/_childtest\
+	$U/_yieldtest\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

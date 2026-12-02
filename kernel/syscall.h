@@ -55,6 +55,8 @@
 #define SYS_countfds 37
 //Returns the number of child processes of the calling process
 #define SYS_getchildren 38
+//Gives up the CPU voluntarily so another process can run
+#define SYS_yield 39
 
 
 

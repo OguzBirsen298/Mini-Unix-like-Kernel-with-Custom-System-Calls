@@ -323,3 +323,11 @@ sys_getchildren(void)
   release(&wait_lock);
   return count;
 }
+
+// Gives up the CPU so the scheduler can run another process
+uint64
+sys_yield(void)
+{
+  yield();
+  return 0;
+}

@@ -59,3 +59,4 @@ entry("setprocname");
 entry("getmemsize");
 entry("countfds");
 entry("getchildren");
+entry("yield");
