@@ -53,6 +53,8 @@
 #define SYS_getmemsize 36
 //Returns the number of open file descriptors of the calling process
 #define SYS_countfds 37
+//Returns the number of child processes of the calling process
+#define SYS_getchildren 38
 
 
 

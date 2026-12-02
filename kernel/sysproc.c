@@ -304,3 +304,22 @@ sys_countfds(void)
       count++;
   return count;
 }
+
+extern struct proc proc[NPROC];
+
+// Returns the number of child processes of the calling process
+// (children that exited but were not waited for are counted too)
+uint64
+sys_getchildren(void)
+{
+  struct proc *me = myproc();
+  struct proc *pp;
+  int count = 0;
+
+  acquire(&wait_lock);
+  for(pp = proc; pp < &proc[NPROC]; pp++)
+    if(pp->parent == me)
+      count++;
+  release(&wait_lock);
+  return count;
+}
