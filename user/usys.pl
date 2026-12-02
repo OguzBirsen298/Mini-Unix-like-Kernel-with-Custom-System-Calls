@@ -64,3 +64,4 @@ entry("getcpuid");
 entry("dup2");
 entry("getrandom");
 entry("setpriority");
+entry("getpriority");

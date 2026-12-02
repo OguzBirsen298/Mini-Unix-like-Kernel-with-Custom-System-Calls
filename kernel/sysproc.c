@@ -392,3 +392,27 @@ sys_setpriority(void)
   }
   return -1;
 }
+
+// Returns the scheduling priority of the process with the given pid
+// (0 = calling process), or -1 if there is no such process.
+uint64
+sys_getpriority(void)
+{
+  int pid;
+  struct proc *pp;
+
+  argint(0, &pid);
+  if(pid == 0)
+    pid = myproc()->pid;
+
+  for(pp = proc; pp < &proc[NPROC]; pp++) {
+    acquire(&pp->lock);
+    if(pp->pid == pid && pp->state != UNUSED) {
+      int prio = pp->priority;
+      release(&pp->lock);
+      return prio;
+    }
+    release(&pp->lock);
+  }
+  return -1;
+}

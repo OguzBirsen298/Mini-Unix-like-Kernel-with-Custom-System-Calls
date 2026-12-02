@@ -124,6 +124,7 @@ extern uint64 sys_getcpuid(void);
 extern uint64 sys_dup2(void);
 extern uint64 sys_getrandom(void);
 extern uint64 sys_setpriority(void);
+extern uint64 sys_getpriority(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -172,6 +173,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_dup2] = sys_dup2,
   [SYS_getrandom] = sys_getrandom,
   [SYS_setpriority] = sys_setpriority,
+  [SYS_getpriority] = sys_getpriority,
   // clang-format on
 };
 

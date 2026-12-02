@@ -65,6 +65,8 @@
 #define SYS_getrandom 42
 //Sets the scheduling priority of a process and returns the old one
 #define SYS_setpriority 43
+//Returns the scheduling priority of a process
+#define SYS_getpriority 44
 
 
 

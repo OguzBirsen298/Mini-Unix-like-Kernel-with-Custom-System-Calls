@@ -72,3 +72,4 @@ int getcpuid(void);
 int dup2(int, int);
 int getrandom(void);
 int setpriority(int, int);
+int getpriority(int);
