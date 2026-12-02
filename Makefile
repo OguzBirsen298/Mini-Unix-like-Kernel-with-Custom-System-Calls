@@ -163,6 +163,7 @@ UPROGS += \
 	$U/_pwd\
 	$U/_lseektest\
 	$U/_reboot\
+	$U/_ppidtest\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

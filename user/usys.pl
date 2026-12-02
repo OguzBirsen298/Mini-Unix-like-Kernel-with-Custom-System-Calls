@@ -53,3 +53,4 @@ entry("sigreturn");
 entry("getcwd");
 entry("lseek");
 entry("reboot");
+entry("getppid");

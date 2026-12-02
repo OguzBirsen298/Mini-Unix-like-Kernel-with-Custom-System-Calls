@@ -61,3 +61,4 @@ int sigreturn(void);
 int getcwd(char*, int);
 int lseek(int, int, int);
 int reboot(void);
+int getppid(void);

@@ -231,3 +231,19 @@ sys_reboot(void)
   *(volatile uint32 *)0x100000 = 0x7777;
   return 0;
 }
+
+extern struct spinlock wait_lock;
+
+// Returns the PID of the parent of the calling process (0 if it has none)
+uint64
+sys_getppid(void)
+{
+  struct proc *p = myproc();
+  int ppid = 0;
+
+  acquire(&wait_lock);
+  if(p->parent)
+    ppid = p->parent->pid;
+  release(&wait_lock);
+  return ppid;
+}
