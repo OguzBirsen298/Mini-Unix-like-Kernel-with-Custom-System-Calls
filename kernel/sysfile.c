@@ -660,3 +660,26 @@ sys_lseek(void)
   iunlock(f->ip);
   return new_off;
 }
+
+// Makes newfd a copy of oldfd, closing newfd first if it is open
+uint64
+sys_dup2(void)
+{
+  struct proc *p = myproc();
+  struct file *f;
+  int oldfd, newfd;
+
+  if(argfd(0, &oldfd, &f) < 0)
+    return -1;
+  argint(1, &newfd);
+  if(newfd < 0 || newfd >= NOFILE)
+    return -1;
+  if(oldfd == newfd)
+    return newfd;
+
+  struct file *old = p->ofile[newfd];
+  p->ofile[newfd] = filedup(f);
+  if(old)
+    fileclose(old);
+  return newfd;
+}

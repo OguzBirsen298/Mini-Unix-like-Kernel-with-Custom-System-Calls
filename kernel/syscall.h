@@ -43,6 +43,30 @@
 #define SYS_lseek 31
 //Reboot system call to reboot the system
 #define SYS_reboot 32
+//Returns the process ID of the parent of the calling process
+#define SYS_getppid 33
+//Copies the name of the calling process into a user buffer
+#define SYS_getprocname 34
+//Changes the name of the calling process
+#define SYS_setprocname 35
+//Returns the memory size of the calling process in bytes
+#define SYS_getmemsize 36
+//Returns the number of open file descriptors of the calling process
+#define SYS_countfds 37
+//Returns the number of child processes of the calling process
+#define SYS_getchildren 38
+//Gives up the CPU voluntarily so another process can run
+#define SYS_yield 39
+//Returns the ID of the CPU the calling process is running on
+#define SYS_getcpuid 40
+//Duplicates a file descriptor onto a specific descriptor number
+#define SYS_dup2 41
+//Returns a pseudo-random non-negative number
+#define SYS_getrandom 42
+//Sets the scheduling priority of a process and returns the old one
+#define SYS_setpriority 43
+//Returns the scheduling priority of a process
+#define SYS_getpriority 44
 
 
 

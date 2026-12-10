@@ -231,3 +231,188 @@ sys_reboot(void)
   *(volatile uint32 *)0x100000 = 0x7777;
   return 0;
 }
+
+extern struct spinlock wait_lock;
+
+// Returns the PID of the parent of the calling process (0 if it has none)
+uint64
+sys_getppid(void)
+{
+  struct proc *p = myproc();
+  int ppid = 0;
+
+  acquire(&wait_lock);
+  if(p->parent)
+    ppid = p->parent->pid;
+  release(&wait_lock);
+  return ppid;
+}
+
+// Copies the name of the calling process into a user buffer
+uint64
+sys_getprocname(void)
+{
+  struct proc *p = myproc();
+  uint64 buf;
+  int n;
+
+  argaddr(0, &buf);
+  argint(1, &n);
+
+  int len = strlen(p->name) + 1;
+  if(n < len)
+    return -1;
+  if(copyout(p->pagetable, p->sz, buf, p->name, len) < 0)
+    return -1;
+  return 0;
+}
+
+// Changes the name of the calling process (max 15 characters)
+uint64
+sys_setprocname(void)
+{
+  struct proc *p = myproc();
+  char name[sizeof(p->name)];
+
+  if(argstr(0, name, sizeof(name)) < 0)
+    return -1;
+  if(name[0] == 0)
+    return -1;
+
+  acquire(&p->lock);
+  safestrcpy(p->name, name, sizeof(p->name));
+  release(&p->lock);
+  return 0;
+}
+
+// Returns the size of the calling process's user memory in bytes
+uint64
+sys_getmemsize(void)
+{
+  return myproc()->sz;
+}
+
+// Returns the number of open file descriptors of the calling process
+uint64
+sys_countfds(void)
+{
+  struct proc *p = myproc();
+  int count = 0;
+
+  for(int fd = 0; fd < NOFILE; fd++)
+    if(p->ofile[fd])
+      count++;
+  return count;
+}
+
+extern struct proc proc[NPROC];
+
+// Returns the number of child processes of the calling process
+// (children that exited but were not waited for are counted too)
+uint64
+sys_getchildren(void)
+{
+  struct proc *me = myproc();
+  struct proc *pp;
+  int count = 0;
+
+  acquire(&wait_lock);
+  for(pp = proc; pp < &proc[NPROC]; pp++)
+    if(pp->parent == me)
+      count++;
+  release(&wait_lock);
+  return count;
+}
+
+// Gives up the CPU so the scheduler can run another process
+uint64
+sys_yield(void)
+{
+  yield();
+  return 0;
+}
+
+// Returns the id of the CPU (hart) the calling process is running on
+uint64
+sys_getcpuid(void)
+{
+  push_off();
+  int id = cpuid();
+  pop_off();
+  return id;
+}
+
+static struct spinlock rand_lock = { 0, "rand", 0 };
+static uint64 rand_state;
+
+// Returns a pseudo-random non-negative number (xorshift64)
+uint64
+sys_getrandom(void)
+{
+  uint64 x;
+
+  acquire(&rand_lock);
+  if(rand_state == 0)
+    rand_state = r_time() | 1;
+  x = rand_state;
+  x ^= x << 13;
+  x ^= x >> 7;
+  x ^= x << 17;
+  rand_state = x;
+  release(&rand_lock);
+  return x & 0x7fffffff;
+}
+
+// Sets the scheduling priority (0 = highest, MAXPRIO = lowest) of the
+// process with the given pid (0 = calling process).
+// Returns the old priority, or -1 on error.
+uint64
+sys_setpriority(void)
+{
+  int pid, prio;
+  struct proc *pp;
+
+  argint(0, &pid);
+  argint(1, &prio);
+  if(prio < 0 || prio > MAXPRIO)
+    return -1;
+  if(pid == 0)
+    pid = myproc()->pid;
+
+  for(pp = proc; pp < &proc[NPROC]; pp++) {
+    acquire(&pp->lock);
+    if(pp->pid == pid && pp->state != UNUSED) {
+      int old = pp->priority;
+      pp->priority = prio;
+      pp->wait_ticks = 0;
+      release(&pp->lock);
+      return old;
+    }
+    release(&pp->lock);
+  }
+  return -1;
+}
+
+// Returns the scheduling priority of the process with the given pid
+// (0 = calling process), or -1 if there is no such process.
+uint64
+sys_getpriority(void)
+{
+  int pid;
+  struct proc *pp;
+
+  argint(0, &pid);
+  if(pid == 0)
+    pid = myproc()->pid;
+
+  for(pp = proc; pp < &proc[NPROC]; pp++) {
+    acquire(&pp->lock);
+    if(pp->pid == pid && pp->state != UNUSED) {
+      int prio = pp->priority;
+      release(&pp->lock);
+      return prio;
+    }
+    release(&pp->lock);
+  }
+  return -1;
+}

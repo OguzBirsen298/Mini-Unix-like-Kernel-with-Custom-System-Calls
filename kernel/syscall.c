@@ -113,6 +113,18 @@ extern uint64 sys_sigreturn(void);
 extern uint64 sys_getcwd(void);
 extern uint64 sys_lseek(void);
 extern uint64 sys_reboot(void);
+extern uint64 sys_getppid(void);
+extern uint64 sys_getprocname(void);
+extern uint64 sys_setprocname(void);
+extern uint64 sys_getmemsize(void);
+extern uint64 sys_countfds(void);
+extern uint64 sys_getchildren(void);
+extern uint64 sys_yield(void);
+extern uint64 sys_getcpuid(void);
+extern uint64 sys_dup2(void);
+extern uint64 sys_getrandom(void);
+extern uint64 sys_setpriority(void);
+extern uint64 sys_getpriority(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -150,6 +162,18 @@ static uint64 (*syscalls[])(void) = {
   [SYS_getcwd] = sys_getcwd,
   [SYS_lseek] = sys_lseek,
   [SYS_reboot] = sys_reboot,
+  [SYS_getppid] = sys_getppid,
+  [SYS_getprocname] = sys_getprocname,
+  [SYS_setprocname] = sys_setprocname,
+  [SYS_getmemsize] = sys_getmemsize,
+  [SYS_countfds] = sys_countfds,
+  [SYS_getchildren] = sys_getchildren,
+  [SYS_yield] = sys_yield,
+  [SYS_getcpuid] = sys_getcpuid,
+  [SYS_dup2] = sys_dup2,
+  [SYS_getrandom] = sys_getrandom,
+  [SYS_setpriority] = sys_setpriority,
+  [SYS_getpriority] = sys_getpriority,
   // clang-format on
 };
 

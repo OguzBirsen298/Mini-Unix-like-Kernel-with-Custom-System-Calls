@@ -181,6 +181,7 @@ clockintr()
     ticks++;
     wakeup(&ticks);
     release(&tickslock);
+    schedtick();
   }
 
   // ask for the next timer interrupt. this also clears
